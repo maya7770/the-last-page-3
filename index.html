@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Page</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-ch="0">
+<div class="vignette"></div>
+
+<!-- Opening screen -->
+<section id="title" class="screen">
+  <p class="kicker">A Mystery in Six Chapters</p>
+  <h1>The Last Page</h1>
+  <p class="tag">Some books are read. This one reads you.</p>
+  <div class="row">
+    <button id="btnStart">Begin the Story</button>
+    <button id="btnContinue" class="ghost" hidden>Continue</button>
+  </div>
+</section>
+
+<!-- Game screen -->
+<section id="game" class="screen" hidden>
+  <header>
+    <div class="prog">
+      <span id="chName"></span>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+    <div class="hud">
+      <span>Score <b id="score">0</b></span>
+      <button id="btnJournal" class="ghost">Journal</button>
+      <button id="btnChapters" class="ghost">Chapters</button>
+      <button id="btnRestart" class="ghost">Restart</button>
+    </div>
+  </header>
+  <main id="panel">
+    <div id="stage" data-ch="1">
+      <div class="rain"></div><div class="flash"></div><div class="floor"></div>
+      <div id="book" data-who="book" title="The book"></div>
+      <div class="ch" id="ghost"><i></i><b></b></div>
+      <div class="ch" id="mara" data-who="mara" title="Mara"><i></i><b></b></div>
+      <div class="ch" id="ilse" data-who="ilse" title="Ilse"><i></i><b></b></div>
+      <div class="ch" id="edmund" data-who="edmund" title="Edmund"><i></i><b></b></div>
+      <div id="bubble" hidden></div>
+      <span class="tip">Click the characters or the book</span>
+    </div>
+    <h2 id="sceneTitle"></h2>
+    <p id="text"></p>
+    <div id="choices"></div>
+    <small id="hint">Click the text to skip the typing effect.</small>
+  </main>
+</section>
+
+<!-- Results screen -->
+<section id="results" class="screen" hidden>
+  <div class="card wide">
+    <p class="kicker">Ending</p>
+    <h2 id="rTitle"></h2>
+    <p id="rRank"></p>
+    <div class="stats">
+      <div><b id="rScore">0</b><span>Score</span></div>
+      <div><b id="rClues">0/6</b><span>Clues</span></div>
+      <div><b id="rEnds">0/4</b><span>Endings seen</span></div>
+    </div>
+    <h3>Your Journey</h3>
+    <ol id="rPath"></ol>
+    <button id="btnAgain">Write Another Story</button>
+  </div>
+</section>
+
+<!-- Shared pop-up (journal and chapters) -->
+<div id="modal" class="modal" hidden>
+  <div class="card">
+    <h3 id="mTitle"></h3>
+    <div id="mBody"></div>
+    <button id="mClose">Close</button>
+  </div>
+</div>
+<div id="toast" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
